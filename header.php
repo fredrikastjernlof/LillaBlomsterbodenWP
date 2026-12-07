@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 
@@ -16,13 +15,34 @@
     <header>
         <div class="header-content">
             <div class="brand">
-                <img src="<?=  esc_url(get_theme_file_uri('assets/images/logo.svg')); ?>"
-                    alt="" class="brand-logo">
+
+                <?php
+                $logo_id = get_theme_mod('custom_logo');
+
+                if ($logo_id) {
+                    echo wp_get_attachment_image(
+                        $logo_id,
+                        'full',
+                        false,
+                        array(
+                            'class' => 'brand-logo',
+                            'alt'   => '',
+                        )
+                    );
+                }
+                ?>
 
                 <div class="brand-name">
-                    <span class="brand-small">Lilla</span>
-                    <span class="brand-large">Blomsterboden</span>
-                    <p class="brand-slogan">– Blomsterglädje i Malmköping, hjärtat av Sörmland.</p>
+
+                    <?php
+                    $site_name = get_bloginfo('name');
+                    $name_parts = explode(' ', $site_name, 2);
+                    ?>
+
+                    <span class="brand-small"><?= esc_html($name_parts[0]); ?></span>
+                    <span class="brand-large"><?= esc_html($name_parts[1] ?? ''); ?></span>
+
+                    <p class="brand-slogan">– <?= esc_html(get_bloginfo('description')); ?></p>
                 </div>
             </div>
 

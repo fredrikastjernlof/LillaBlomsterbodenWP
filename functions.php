@@ -1,7 +1,8 @@
 
 <?php
 
-function lillablomsterboden_setup() {
+function lillablomsterboden_setup()
+{
     // Let WordPress manage the document title.
     add_theme_support('title-tag');
 
@@ -13,11 +14,20 @@ function lillablomsterboden_setup() {
         'primary' => 'Huvudmeny',
         'footer'  => 'Sidfotsmeny',
     ));
+
+     // Add support for custom logo.
+    add_theme_support('custom-logo', array(
+        'flex-width'  => true,
+        'flex-height' => true,
+    ));
 }
+
+// Enqueue styles and scripts.
 add_action('after_setup_theme', 'lillablomsterboden_setup');
 
 
-function lillablomsterboden_enqueue_styles() {
+function lillablomsterboden_enqueue_styles()
+{
     // Load Google Fonts.
     wp_enqueue_style(
         'lillablomsterboden-fonts',
@@ -34,5 +44,8 @@ function lillablomsterboden_enqueue_styles() {
         wp_get_theme()->get('Version')
     );
 }
+
 add_action('wp_enqueue_scripts', 'lillablomsterboden_enqueue_styles');
 
+// Register custom post types.
+require_once get_theme_file_path('includes/post-types.php');
