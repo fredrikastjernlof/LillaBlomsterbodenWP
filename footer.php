@@ -1,15 +1,17 @@
+<footer>
+    <nav class="footer-nav" aria-label="Sidfotsmeny">
+        <?php
+        wp_nav_menu(array(
+            'theme_location' => 'footer',
+            'container'      => false,
+            'fallback_cb'    => false,
+        ));
+        ?>
+    </nav>
+    <p>&copy; Fredrika Stjernlöf 2026.</p>
+</footer>
 
-    <footer>
-        <nav class="footer-nav" aria-label="Sidfotsmeny">
-            <ul>
-                <li><a href="<?= esc_url(home_url('/integritetspolicy/')); ?>">Integritetspolicy</a></li>
-                <li><a href="<?= esc_url(home_url('/tillganglighetsredogorelse/')); ?>">Tillgänglighetsredogörelse</a></li>
-                <li><a href="<?= esc_url(home_url('/ai-anvandning/')); ?>">AI-användning</a></li>
-            </ul>
-        </nav>
-        <p>&copy; Fredrika Stjernlöf 2026.</p>
-    </footer>
-
-    <?php wp_footer(); ?>
+<?php wp_footer(); ?>
 </body>
+
 </html>

@@ -11,6 +11,7 @@ function lillablomsterboden_setup() {
     // Register navigation menus.
     register_nav_menus(array(
         'primary' => 'Huvudmeny',
+        'footer'  => 'Sidfotsmeny',
     ));
 }
 add_action('after_setup_theme', 'lillablomsterboden_setup');
