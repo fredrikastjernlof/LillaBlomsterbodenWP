@@ -289,6 +289,7 @@ main {
 .flower-item img {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 0.5rem;
@@ -358,6 +359,7 @@ main>section>h2 {
     grid-column: 2;
     grid-row: 1 / 4;
     width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 0.75rem;

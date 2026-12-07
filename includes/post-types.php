@@ -1,6 +1,7 @@
 
 <?php
 
+// Register custom post types for the theme.
 function lillablomsterboden_register_post_types() {
     register_post_type('blomma', array(
         'labels' => array(
@@ -26,3 +27,19 @@ function lillablomsterboden_register_post_types() {
     ));
 }
 add_action('init', 'lillablomsterboden_register_post_types');
+
+// Register custom taxonomy for flower categories
+function lillablomsterboden_register_flower_categories() {
+    register_taxonomy('blomkategori', array('blomma'), array(
+        'labels' => array(
+            'name'          => 'Blomkategorier',
+            'singular_name' => 'Blomkategori',
+        ),
+        'public'            => true,
+        'hierarchical'      => true,
+        'show_in_rest'      => true,
+        'show_admin_column' => true,
+        'rewrite'           => array('slug' => 'blomkategori'),
+    ));
+}
+add_action('init', 'lillablomsterboden_register_flower_categories');

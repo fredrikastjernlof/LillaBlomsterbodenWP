@@ -16,25 +16,65 @@ get_header();
                 <section class="hero">
                     <?php the_content(); ?>
                 </section>
+
+
+                <section class="featured-flowers">
+                    <h2><?= esc_html(get_field('featured_flowers_title')); ?></h2>
+
+                    <?php
+
+                    $flowers = new WP_Query(array(
+                        'post_type'      => 'blomma',
+                        'posts_per_page' => 3,
+                        'meta_query'     => array(
+                            array(
+                                'key'     => 'featured_flower',
+                                'value'   => '1',
+                                'compare' => '=',
+                            ),
+                        ),
+                    ));
+
+
+                    if ($flowers->have_posts()) :
+                        while ($flowers->have_posts()) :
+                            $flowers->the_post();
+                    ?>
+
+                            <article class="flower-item">
+                                <?php the_post_thumbnail('full'); ?>
+                                <h3><?php the_title(); ?></h3>
+                                <?php the_excerpt(); ?>
+                                <a href="<?php the_permalink(); ?>">Visa detaljer &gt;</a>
+                            </article>
+
+                    <?php
+                        endwhile;
+                        wp_reset_postdata();
+                    endif;
+                    ?>
+                </section>
+
             </div>
 
-            <section class="featured-flowers">
-                <h2><?= esc_html(get_field('featured_flowers_title')); ?></h2>
+            <section class="news-list">
+                <h2>Senaste blomsternytt</h2>
 
                 <?php
-                $flowers = new WP_Query(array(
-                    'post_type'      => 'blomma',
-                    'posts_per_page' => 1,
+                $news = new WP_Query(array(
+                    'post_type'      => 'post',
+                    'posts_per_page' => 2,
                 ));
 
-                if ($flowers->have_posts()) :
-                    while ($flowers->have_posts()) :
-                        $flowers->the_post();
+                if ($news->have_posts()) :
+                    while ($news->have_posts()) :
+                        $news->the_post();
                 ?>
-                        <article class="flower-card">
+                        <article class="news-item">
                             <?php the_post_thumbnail('full'); ?>
                             <h3><?php the_title(); ?></h3>
                             <?php the_excerpt(); ?>
+                            <a href="<?php the_permalink(); ?>">Läs mer</a>
                         </article>
                 <?php
                     endwhile;
@@ -42,7 +82,6 @@ get_header();
                 endif;
                 ?>
             </section>
-
 
         <?php endwhile; ?>
     <?php endif; ?>
