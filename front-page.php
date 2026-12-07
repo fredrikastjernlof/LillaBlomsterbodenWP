@@ -18,6 +18,32 @@ get_header();
                 </section>
             </div>
 
+            <section class="featured-flowers">
+                <h2><?= esc_html(get_field('featured_flowers_title')); ?></h2>
+
+                <?php
+                $flowers = new WP_Query(array(
+                    'post_type'      => 'blomma',
+                    'posts_per_page' => 1,
+                ));
+
+                if ($flowers->have_posts()) :
+                    while ($flowers->have_posts()) :
+                        $flowers->the_post();
+                ?>
+                        <article class="flower-card">
+                            <?php the_post_thumbnail('full'); ?>
+                            <h3><?php the_title(); ?></h3>
+                            <?php the_excerpt(); ?>
+                        </article>
+                <?php
+                    endwhile;
+                    wp_reset_postdata();
+                endif;
+                ?>
+            </section>
+
+
         <?php endwhile; ?>
     <?php endif; ?>
 </main>
