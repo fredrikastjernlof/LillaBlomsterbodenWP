@@ -1,0 +1,37 @@
+
+<?php
+
+function lillablomsterboden_setup() {
+    // Let WordPress manage the document title.
+    add_theme_support('title-tag');
+
+    // Activate support for Post Thumbnails on posts and pages.
+    add_theme_support('post-thumbnails');
+
+    // Register navigation menus.
+    register_nav_menus(array(
+        'primary' => 'Huvudmeny',
+    ));
+}
+add_action('after_setup_theme', 'lillablomsterboden_setup');
+
+
+function lillablomsterboden_enqueue_styles() {
+    // Load Google Fonts.
+    wp_enqueue_style(
+        'lillablomsterboden-fonts',
+        'https://fonts.googleapis.com/css2?family=Ingrid+Darling&family=Inria+Serif&display=swap',
+        array(),
+        null
+    );
+
+    // Load the main stylesheet.
+    wp_enqueue_style(
+        'lillablomsterboden-style',
+        get_theme_file_uri('assets/css/styles.css'),
+        array('lillablomsterboden-fonts'),
+        wp_get_theme()->get('Version')
+    );
+}
+add_action('wp_enqueue_scripts', 'lillablomsterboden_enqueue_styles');
+

@@ -1,0 +1,859 @@
+/* Grundinställningar */
+
+:root {
+    --peach: #ffc4ad;
+    --blush: #ffe4dc;
+    --text: #241b18;
+    --content-width: 1200px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--blush);
+    color: var(--text);
+    font-family: "Inria Serif", serif;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--blush);
+    color: var(--text);
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    hyphens: auto;
+}
+
+h1 {
+    font-size: 1.9rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+h4 {
+    font-size: 1.1rem;
+}
+
+/* Header */
+
+header {
+    width: 100%;
+    background-color: var(--peach);
+}
+
+.header-content {
+    max-width: var(--content-width);
+    min-height: 9rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Logotyp */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.brand-logo {
+    width: 5rem;
+    height: 5rem;
+    flex-shrink: 0;
+    margin-right: -1.5rem;
+    opacity: 0.8;
+    transform: translateY(-12px) rotate(-30deg);
+    filter: brightness(0);
+}
+
+.brand-name {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transform: rotate(-5deg);
+}
+
+.brand-slogan {
+    padding-left: 1rem;
+    text-indent: -1rem;
+}
+
+.brand-small,
+.brand-large {
+    font-family: "Ingrid Darling", cursive;
+    font-weight: normal;
+}
+
+.brand-small {
+    font-size: 2rem;
+    line-height: 0.9;
+    margin-left: 0.75rem;
+}
+
+.brand-large {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.brand-slogan {
+    max-width: 12rem;
+    margin: 0.3rem 0 0;
+    font-size: 0.7rem;
+    line-height: 1.3;
+}
+
+/* Huvudnavigation */
+
+.main-nav {
+    align-self: flex-end;
+}
+
+.main-nav ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav a {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible,
+.main-nav a[aria-current="page"] {
+    background-color: var(--blush);
+    border-radius: 0.4rem 0.4rem 0 0;
+}
+
+.main-nav .current-menu-item>a {
+    background-color: var(--blush);
+    border-radius: 0.4rem 0.4rem 0 0;
+}
+
+/* Hamburgermeny */
+
+.menu-toggle,
+.menu-button {
+    display: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 0.06rem;
+    height: 0.06rem;
+    padding: 0;
+    margin: -0.06rem;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Huvudinnehåll */
+
+main {
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+/* Butiksbild */
+
+.hero-image {
+    position: relative;
+    width: 100%;
+    padding: 2rem 1.25rem;
+    background-image: url("../images/hero.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-image>img {
+    display: none;
+}
+
+/* Välkomsttext */
+
+.hero,
+.intro-panel,
+.info-box {
+    width: 65%;
+    max-width: 30rem;
+    margin: 0 auto 2rem;
+    padding: 1.5rem;
+    background-color: rgba(255, 228, 220, 0.85);
+    border-radius: 0.75rem;
+}
+
+.hero h1,
+.intro-panel h1 {
+    margin: 0 0 1rem;
+}
+
+.info-box h2 {
+    margin: 0 0 1rem;
+}
+
+.hero p,
+.intro-panel p,
+.info-box p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Populära val */
+
+.featured-flowers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem 2rem;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 1rem;
+}
+
+.view-all {
+    grid-column: 1 / -1;
+    justify-self: end;
+    color: #000;
+    text-decoration: none;
+}
+
+.view-all:hover,
+.view-all:focus-visible {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.featured-flowers h2 {
+    grid-column: 1 / -1;
+    width: 65%;
+    margin: 0 auto 0.5rem;
+    padding: 0.75rem;
+    background-color: var(--peach);
+    border-radius: 0.75rem;
+    text-align: center;
+}
+
+/* Produktkort */
+
+.flower-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0.75rem;
+    background-color: var(--peach);
+    border-radius: 0.75rem;
+}
+
+.flower-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.flower-item h3 {
+    text-align: center;
+    margin: 0.75rem 0 0.3rem;
+    font-size: 1.1rem;
+}
+
+.flower-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.flower-item a {
+    text-decoration: none;
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 1rem;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.flower-item a:hover,
+.flower-item a:focus-visible {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* Nyhetssektion */
+
+main>section {
+    padding: 1.5rem 0;
+    background-color: var(--peach);
+}
+
+main>section>h2 {
+    margin: 0 0 1.25rem;
+    text-align: center;
+}
+
+/* Nyhetskort */
+
+.home-page .news-list {
+    margin: 0 auto 1.5rem;
+    padding: 1rem;
+    background-color: var(--peach);
+    border-radius: 0 0 0.75rem 0.75rem;
+}
+
+.news-item {
+    display: grid;
+    grid-template-columns: 1fr 20rem;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 1.5rem;
+    margin: 0 clamp(0.5rem, 3vw, 2rem) 1.25rem;
+    padding: 0.75rem;
+    background-color: rgba(255, 228, 220, 0.85);
+    ;
+    border-radius: 0.75rem;
+}
+
+.news-item img {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
+.news-item h3,
+.news-list .news-item h2 {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0 0 0.75rem;
+    padding: 0.75rem 1rem 0;
+}
+
+.news-item p {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    padding: 0 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.news-item a {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+    margin: 0.75rem 1rem 0.5rem;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.news-item:nth-of-type(even) a {
+    grid-column: 2;
+}
+
+
+/* Varannan nyhet med bilden till vänster */
+
+.news-item:nth-of-type(even) {
+    grid-template-columns: 20rem 1fr;
+}
+
+.news-item:nth-of-type(even) img {
+    grid-column: 1;
+}
+
+.news-item:nth-of-type(even) h3,
+.news-item:nth-of-type(even) p,
+.news-list .news-item:nth-of-type(even) h2 {
+    grid-column: 2;
+}
+
+/* Footer */
+
+footer {
+    width: 100%;
+    padding: 1.5rem 1rem;
+    background-color: var(--peach);
+    text-align: center;
+}
+
+.footer-nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.footer-nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+    text-decoration: underline;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.75rem;
+}
+
+/* Sidan Våra blommor */
+
+.flowers-page,
+.news-page {
+    padding: 1rem 0 2rem;
+}
+
+.flower-categories,
+.news-list {
+    margin: 0 auto;
+    padding: 1rem;
+    background-color: var(--peach);
+    border-radius: 0.75rem;
+}
+
+.flower-category {
+    margin-bottom: 1rem;
+}
+
+.ai-page h1,
+.privacy-page h1,
+.accessibility-page h1,
+.flower-categories h1,
+.news-list>h1,
+.news-list>h2 {
+    grid-column: 1 / -1;
+    width: 65%;
+    margin: 0 auto 1.5rem;
+    padding: 0.75rem;
+    background-color: rgba(255, 228, 220, 0.85);
+    border-radius: 0.75rem;
+    text-align: center;
+}
+
+
+/* Om oss och Kontakt */
+
+.info-page {
+    padding: 1rem 0 2rem;
+}
+
+.info-panel {
+    max-width: 1200px;
+    margin: 0 clamp(0.25rem, 2vw, 1rem);
+    padding: 1.5rem;
+    background-color: var(--peach);
+    border-radius: 0.75rem;
+}
+
+
+.team-panel,
+.contact-panel {
+    padding: 1.5rem;
+    background-color: rgba(255, 228, 220, 0.85);
+    border-radius: 0.75rem;
+}
+
+.team-panel h2,
+.contact-panel h2 {
+    margin: 0 0 1.5rem;
+    text-align: center;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.team-member {
+    text-align: center;
+}
+
+.team-member img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
+.team-member h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.team-member p,
+.contact-details p {
+    margin: 0 0 1rem;
+    line-height: 1.5;
+}
+
+/* Kontaktformulär */
+
+.contact-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.contact-form,
+.accessibility-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.contact-form h2 {
+    margin-bottom: 0.75rem;
+}
+
+.contact-form label,
+.accessibility-form label {
+    margin-top: 0.5rem;
+}
+
+.contact-form input,
+.accessibility-form input,
+.contact-form textarea,
+.accessibility-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--text);
+    border-radius: 0.5rem;
+    background-color: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+.contact-form button,
+.accessibility-form button {
+    align-self: flex-start;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: var(--peach);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.contact-form button:hover,
+.accessibility-form button:hover,
+.contact-form button:focus-visible,
+.accessibility-form button:focus-visible {
+    background-color: #f5ac91;
+}
+
+/* Eskilda produkter och nyhetsinlägg */
+
+.single-product-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+}
+
+.news-detail,
+.product-detail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+    align-items: start;
+    padding: 1.5rem;
+    background-color: rgba(255, 228, 220, 0.85);
+    border-radius: 0.75rem;
+}
+
+.news-detail img,
+.product-detail img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.75rem;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.product-info a {
+    color: inherit;
+    align-self: flex-start;
+}
+
+.news-info {
+    line-height: 1.5;
+}
+
+.news-info h1 {
+    margin-top: 0;
+}
+
+.news-info p {
+    margin: 0 0 1rem;
+}
+
+.news-info h2 {
+    margin: 1.5rem 0 1rem;
+}
+
+.news-info a {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--text);
+}
+
+/* ======== Mobillayout ======== */
+
+@media (max-width: 768px) {
+
+    .header-content {
+        min-height: auto;
+        padding: 1.25rem 1rem;
+        position: relative;
+    }
+
+    .brand-name {
+        margin: 0;
+    }
+
+    /* Hamburgermeny */
+
+    .menu-button {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.3rem;
+        width: 2.75rem;
+        height: 2.75rem;
+        align-self: flex-end;
+        cursor: pointer;
+    }
+
+    .menu-button span:not(.visually-hidden) {
+        display: block;
+        width: 100%;
+        height: 0.2rem;
+        background-color: var(--text);
+        border-radius: 0.2rem;
+    }
+
+    .menu-toggle {
+        position: absolute;
+        width: 2.75rem;
+        height: 2.75rem;
+        right: 1rem;
+        bottom: 1.25rem;
+        margin: 0;
+        opacity: 0;
+        display: block;
+        cursor: pointer;
+        z-index: 1;
+    }
+
+    .menu-toggle:focus-visible+.menu-button {
+        outline: 0.15rem solid var(--text);
+        outline-offset: 0.25rem;
+    }
+
+    .main-nav {
+        display: none;
+        align-self: stretch;
+        margin-top: 1rem;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .main-nav a {
+        padding: 0.75rem;
+        text-align: center;
+    }
+
+    .menu-toggle:checked~.main-nav {
+        display: block;
+    }
+
+    /* Butiksbild och välkomsttext */
+
+    .hero-image {
+        padding: 1.5rem 0.75rem;
+    }
+
+    .hero {
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    /* Produktkort */
+
+    .featured-flowers {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .featured-flowers h2 {
+        width: 100%;
+    }
+
+    /* Nyheter */
+
+    main>section {
+        padding: 1.5rem 0.75rem;
+    }
+
+    .news-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .news-item img {
+        height: auto;
+        margin-bottom: 1rem;
+    }
+
+    /* Footer */
+
+    .footer-nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+
+    .flower-category,
+    .news-list {
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
+    }
+
+    .news-list .news-item h2,
+    .news-list .news-item a {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .info-panel,
+    .intro-panel,
+    .team-panel,
+    .contact-panel {
+        padding: 1rem;
+    }
+
+    .info-box {
+        width: 100%;
+        max-width: none;
+    }
+
+    .team-grid,
+    .contact-panel {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .team-member img {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .intro-panel,
+    .info-box {
+        width: 100%;
+        max-width: none;
+    }
+
+    .privacy-page h1,
+    .accessibility-page h1,
+    .flower-categories h1,
+    .news-list>h1,
+    .news-list>h2,
+    .featured-flowers h2 {
+        width: 100%;
+    }
+
+    .flower-categories,
+    .news-list {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .news-item {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .info-panel,
+    .flower-categories,
+    .news-list {
+        padding: 0.75rem;
+    }
+
+    .info-box,
+    .intro-panel,
+    .team-panel,
+    .contact-panel {
+        padding: 1rem;
+    }
+
+    .form-group,
+    .contact-form,
+    .accessibility-form {
+        min-width: 0;
+    }
+
+    .product-detail,
+    .news-detail {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1rem;
+    }
+}

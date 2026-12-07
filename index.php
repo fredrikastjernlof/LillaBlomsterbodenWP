@@ -1,2 +1,2 @@
 <?php
-// Huvudmall för Lilla Blomsterboden.
+get_header();
