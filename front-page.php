@@ -19,7 +19,7 @@ get_header();
 
 
                 <section class="featured-flowers">
-                    <h2><?= esc_html(get_field('featured_flowers_title')); ?></h2>
+                    <h2><?= esc_html(get_option('featured_flowers_title', 'Populära val')); ?></h2>
 
                     <?php
 

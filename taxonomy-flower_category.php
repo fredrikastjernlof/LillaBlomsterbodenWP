@@ -1,0 +1,41 @@
+
+<?php
+get_header();
+?>
+
+<main id="main-content" class="flowers-page">
+    <section class="flower-categories">
+
+        <h1><?= esc_html(single_term_title('', false)); ?></h1>
+
+        <div class="flower-category">
+            <div class="featured-flowers">
+
+                <?php if (have_posts()) : ?>
+                    <?php while (have_posts()) : the_post(); ?>
+
+                        <article class="flower-item">
+                            <?php the_post_thumbnail('full'); ?>
+                            <h3><?php the_title(); ?></h3>
+                            <?php the_excerpt(); ?>
+                            <a href="<?php the_permalink(); ?>">
+                                Visa detaljer &gt;
+                            </a>
+                        </article>
+
+                    <?php endwhile; ?>
+                <?php endif; ?>
+
+            </div>
+        </div>
+
+        <a href="<?= esc_url(get_post_type_archive_link('flower')); ?>" class="view-all">
+           &lt; Tillbaka till <?= esc_html(get_option('flower_page_title', 'Våra blommor')); ?>
+        </a>
+
+    </section>
+</main>
+
+<?php
+get_footer();
+?>

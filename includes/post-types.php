@@ -43,3 +43,45 @@ function lillablomsterboden_register_flower_categories() {
     ));
 }
 add_action('init', 'lillablomsterboden_register_flower_categories');
+
+ // Add a category filter to the flower admin list.
+function lillablomsterboden_filter_flower_categories($post_type) {
+    if ($post_type !== 'flower') {
+        return;
+    }
+
+    $selected = isset($_GET['flower_category'])
+        ? sanitize_text_field(wp_unslash($_GET['flower_category']))
+        : '';
+
+    wp_dropdown_categories(array(
+        'taxonomy'        => 'flower_category',
+        'name'            => 'flower_category',
+        'show_option_all' => 'Alla blomkategorier',
+        'selected'        => $selected,
+        'value_field'     => 'slug',
+        'hierarchical'    => true,
+        'hide_empty'      => false,
+    ));
+}
+add_action('restrict_manage_posts', 'lillablomsterboden_filter_flower_categories');
+
+
+ // Add a column for featured flowers in the admin list.
+function lillablomsterboden_flower_columns($columns) {
+    $columns['featured_flower'] = get_option('featured_flowers_title', 'Populära val');
+
+    return $columns;
+}
+add_filter('manage_flower_posts_columns', 'lillablomsterboden_flower_columns');
+
+
+// Display whether a flower is featured.
+function lillablomsterboden_flower_column_content($column, $post_id) {
+    if ($column === 'featured_flower') {
+        $featured = get_post_meta($post_id, 'featured_flower', true);
+
+        echo $featured ? '✓' : '–';
+    }
+}
+add_action('manage_flower_posts_custom_column', 'lillablomsterboden_flower_column_content', 10, 2);

@@ -85,7 +85,7 @@ get_header();
                         ?>
 
                         <a href="<?= esc_url(get_term_link($category)); ?>" class="view-all">
-                            Visa alla produkter i denna kategori &gt;
+                            Visa alla produkter i <?= esc_html($category->name); ?> &gt;
                         </a>
                     </div>
                 </div>
