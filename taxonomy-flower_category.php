@@ -1,4 +1,3 @@
-
 <?php
 get_header();
 ?>
@@ -24,13 +23,22 @@ get_header();
                         </article>
 
                     <?php endwhile; ?>
+
+                    <?php
+                    the_posts_pagination(array(
+                        'mid_size'  => 1,
+                        'prev_text' => '« Föregående',
+                        'next_text' => 'Nästa »',
+                    ));
+                    ?>
+                    
                 <?php endif; ?>
 
             </div>
         </div>
 
         <a href="<?= esc_url(get_post_type_archive_link('flower')); ?>" class="view-all">
-           &lt; Tillbaka till <?= esc_html(get_option('flower_page_title', 'Våra blommor')); ?>
+            &lt; Tillbaka till <?= esc_html(get_option('flower_page_title', 'Våra blommor')); ?>
         </a>
 
     </section>

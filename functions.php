@@ -61,6 +61,15 @@ function lillablomsterboden_enqueue_scripts()
 }
 add_action('wp_enqueue_scripts', 'lillablomsterboden_enqueue_scripts');
 
+// Show 9 flowers per page in flower category archives.
+function lillablomsterboden_flower_posts_per_page($query) {
+    if (!is_admin() && $query->is_main_query() &&
+        ($query->is_post_type_archive('flower') || $query->is_tax('flower_category'))) {
+        $query->set('posts_per_page', 9);
+    }
+}
+add_action('pre_get_posts', 'lillablomsterboden_flower_posts_per_page');
+
 
 // Register custom post types and settings.
 require_once get_theme_file_path('includes/post-types.php');

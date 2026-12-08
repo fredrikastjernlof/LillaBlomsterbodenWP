@@ -1,4 +1,3 @@
-
 <?php
 get_header();
 ?>
@@ -17,8 +16,8 @@ get_header();
 
                         <?php the_content(); ?>
 
-                        <a href="<?= esc_url(get_permalink(get_option('page_for_posts'))); ?>">
-                            ← Tillbaka till Blomsternytt
+                        <a href="<?= esc_url(get_permalink(get_option('page_for_posts'))); ?>" class="view-all back-link">
+                            &lt; Tillbaka
                         </a>
                     </div>
                 </article>

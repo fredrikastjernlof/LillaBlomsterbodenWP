@@ -198,7 +198,7 @@ main {
     padding: 2rem 1.25rem;
 }
 
-.hero-image > img {
+.hero-image>img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -207,7 +207,7 @@ main {
     z-index: 0;
 }
 
-.hero-image > *:not(img) {
+.hero-image>*:not(img) {
     position: relative;
     z-index: 1;
 }
@@ -702,6 +702,46 @@ footer p {
     display: inline-block;
     margin-top: 1rem;
     color: var(--text);
+}
+
+/* Sidnumrering */
+
+.news-list .navigation.pagination,
+.flower-categories .navigation.pagination {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 2rem 0 1rem;
+    text-align: center;
+}
+
+.news-list .nav-links,
+.flower-categories .nav-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.news-list .page-numbers,
+.flower-categories .page-numbers {
+    padding: 0.5rem 0.75rem;
+    color: var(--text);
+    text-decoration: none;
+    background-color: var(--peach);
+    border-radius: 0.5rem;
+}
+
+.news-list .page-numbers.current,
+.flower-categories .page-numbers.current {
+    background-color: var(--blush);
+    font-weight: bold;
+}
+
+.news-list a.page-numbers:hover,
+.news-list a.page-numbers:focus-visible,
+.flower-categories a.page-numbers:hover,
+.flower-categories a.page-numbers:focus-visible {
+    text-decoration: underline;
 }
 
 /* ======== Mobillayout ======== */
