@@ -3,7 +3,7 @@
 
 // Register custom post types for the theme.
 function lillablomsterboden_register_post_types() {
-    register_post_type('blomma', array(
+    register_post_type('flower', array(
         'labels' => array(
             'name'          => 'Blommor',
             'singular_name' => 'Blomma',
@@ -30,7 +30,7 @@ add_action('init', 'lillablomsterboden_register_post_types');
 
 // Register custom taxonomy for flower categories
 function lillablomsterboden_register_flower_categories() {
-    register_taxonomy('blomkategori', array('blomma'), array(
+    register_taxonomy('flower_category', array('flower'), array(
         'labels' => array(
             'name'          => 'Blomkategorier',
             'singular_name' => 'Blomkategori',

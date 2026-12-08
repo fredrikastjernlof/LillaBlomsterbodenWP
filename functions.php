@@ -47,5 +47,6 @@ function lillablomsterboden_enqueue_styles()
 
 add_action('wp_enqueue_scripts', 'lillablomsterboden_enqueue_styles');
 
-// Register custom post types.
+// Register custom post types and settings.
 require_once get_theme_file_path('includes/post-types.php');
+require_once get_theme_file_path('includes/flower-settings.php');

@@ -24,7 +24,7 @@ get_header();
                     <?php
 
                     $flowers = new WP_Query(array(
-                        'post_type'      => 'blomma',
+                        'post_type'      => 'flower',
                         'posts_per_page' => 3,
                         'meta_query'     => array(
                             array(
@@ -53,12 +53,16 @@ get_header();
                         wp_reset_postdata();
                     endif;
                     ?>
+
+                   <a href="<?= esc_url(get_post_type_archive_link('flower')); ?>" class="view-all">
+                        Visa alla våra blommor &gt;
+                    </a>
                 </section>
 
             </div>
 
             <section class="news-list">
-                <h2>Senaste blomsternytt</h2>
+                <h2><?= esc_html(get_field('latest_news_title')); ?></h2>
 
                 <?php
                 $news = new WP_Query(array(
