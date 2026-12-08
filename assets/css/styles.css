@@ -635,6 +635,53 @@ footer p {
     align-self: flex-start;
 }
 
+.product-info {
+    gap: 1rem;
+}
+
+.flower-order {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.flower-price {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.flower-notice {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    font-style: italic;
+}
+
+.product-info .contact-order {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--peach);
+    border-radius: 0.5rem;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.product-info .contact-order:hover,
+.product-info .contact-order:focus-visible {
+    background-color: #f5ac91;
+    text-decoration: none;
+}
+
+.product-info .back-link {
+    align-self: flex-start;
+    margin-top: 1.5rem;
+    text-decoration: none;
+}
+
+
 .news-info {
     line-height: 1.5;
 }
