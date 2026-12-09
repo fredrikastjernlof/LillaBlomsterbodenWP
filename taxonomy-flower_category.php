@@ -17,9 +17,8 @@ get_header();
                             <?php the_post_thumbnail('full'); ?>
                             <h3><?php the_title(); ?></h3>
                             <?php the_excerpt(); ?>
-                            <a href="<?php the_permalink(); ?>">
-                                Visa detaljer &gt;
-                            </a>
+                            <a href="<?php the_permalink(); ?>"
+                                aria-label="Visa detaljer om: <?php echo esc_attr(get_the_title()); ?>">Visa detaljer &gt;</a>
                         </article>
 
                     <?php endwhile; ?>

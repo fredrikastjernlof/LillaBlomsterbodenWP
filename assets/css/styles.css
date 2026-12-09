@@ -216,7 +216,8 @@ main {
 
 .hero,
 .intro-panel,
-.info-box {
+.info-box,
+.standard-page .info-panel > .wp-block-group  {
     width: 65%;
     max-width: 30rem;
     margin: 0 auto 2rem;
@@ -230,13 +231,15 @@ main {
     margin: 0 0 1rem;
 }
 
-.info-box h2 {
+.info-box h2,
+.standard-page .wp-block-group h2 {
     margin: 0 0 1rem;
 }
 
 .hero p,
 .intro-panel p,
-.info-box p {
+.info-box p,
+.standard-page .wp-block-group p {
     font-size: 1rem;
     line-height: 1.5;
 }
@@ -572,27 +575,33 @@ footer p {
     margin-bottom: 0.75rem;
 }
 
+.contact-form .wpforms-field,
+#wpforms-form-144 .wpforms-field {
+    margin-bottom: 1rem;
+}
+
 .contact-form label,
-.accessibility-form label {
-    margin-top: 0.5rem;
+#wpforms-form-144 label {
+    display: block;
 }
 
 .contact-form input,
-.accessibility-form input,
+#wpforms-form-144 input,
 .contact-form textarea,
-.accessibility-form textarea {
+#wpforms-form-144 textarea {
+    display: block;
     width: 100%;
     padding: 0.75rem;
-    border: 2px solid var(--text);
+    border: 1px solid var(--text);
     border-radius: 0.5rem;
     background-color: #fff;
     color: var(--text);
     font: inherit;
+    box-sizing: border-box;
 }
 
 .contact-form button,
-.accessibility-form button {
-    align-self: flex-start;
+#wpforms-form-144 button {
     margin-top: 1rem;
     padding: 0.75rem 1.5rem;
     border: 0;
@@ -604,108 +613,11 @@ footer p {
 }
 
 .contact-form button:hover,
-.accessibility-form button:hover,
+#wpforms-form-144 button:hover,
 .contact-form button:focus-visible,
-.accessibility-form button:focus-visible {
+#wpforms-form-144 button:focus-visible {
     background-color: #f5ac91;
 }
-
-/* WPForms - skicka-knapp */
-
-.contact-form .wpforms-container-full button[type="submit"] {
-    background-color: var(--peach) !important;
-    color: var(--text) !important;
-    border: 0;
-    border-radius: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    font: inherit;
-    cursor: pointer;
-}
-
-.contact-form .wpforms-container-full button[type="submit"]:hover,
-.contact-form .wpforms-container-full button[type="submit"]:focus-visible {
-    background-color: #f5ac91 !important;
-}
-
-
-
-
-/* WPForms - formulärfält */
-
-.contact-form .wpforms-container-full .wpforms-field {
-    padding: 0 0 1rem;
-}
-
-.contact-form .wpforms-container-full input.wpforms-field-large,
-.contact-form .wpforms-container-full input.wpforms-field-medium,
-.contact-form .wpforms-container-full textarea.wpforms-field-large,
-.contact-form .wpforms-container-full textarea.wpforms-field-medium {
-    width: 100%;
-    max-width: 100%;
-}
-
-.contact-form .wpforms-container-full input[type="text"],
-.contact-form .wpforms-container-full input[type="email"],
-.contact-form .wpforms-container-full textarea {
-    padding: 0.75rem;
-    border: 0.09rem solid var(--text);
-    border-radius: 0.5rem;
-    background-color: #fff;
-    color: var(--text);
-    font: inherit;
-}
-
-.contact-form .wpforms-container-full {
-    width: 100%;
-    max-width: none;
-}
-
-
-/* WPForms - tillgänglighetsformulär */
-
-.accessibility-page .wpforms-container-full {
-    width: 100%;
-    max-width: none;
-}
-
-.accessibility-page .wpforms-container-full .wpforms-field {
-    padding: 0 0 1rem;
-}
-
-.accessibility-page .wpforms-container-full input.wpforms-field-large,
-.accessibility-page .wpforms-container-full input.wpforms-field-medium,
-.accessibility-page .wpforms-container-full textarea.wpforms-field-large,
-.accessibility-page .wpforms-container-full textarea.wpforms-field-medium {
-    width: 100%;
-    max-width: 100%;
-}
-
-.accessibility-page .wpforms-container-full input[type="text"],
-.accessibility-page .wpforms-container-full input[type="email"],
-.accessibility-page .wpforms-container-full textarea {
-    padding: 0.75rem;
-    border: 0.09rem solid var(--text);
-    border-radius: 0.5rem;
-    background-color: #fff;
-    color: var(--text);
-    font: inherit;
-}
-
-.accessibility-page .wpforms-container-full button[type="submit"] {
-    background-color: var(--peach) !important;
-    color: var(--text) !important;
-    border: 0;
-    border-radius: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    font: inherit;
-    cursor: pointer;
-}
-
-.accessibility-page .wpforms-container-full button[type="submit"]:hover,
-.accessibility-page .wpforms-container-full button[type="submit"]:focus-visible {
-    background-color: #f5ac91 !important;
-}
-
 
 /* Eskilda produkter och nyhetsinlägg */
 
@@ -1003,7 +915,8 @@ footer p {
         padding: 1rem;
     }
 
-    .info-box {
+    .info-box,
+    .standard-page .info-panel > .wp-block-group  {
         width: 100%;
         max-width: none;
     }
@@ -1020,7 +933,8 @@ footer p {
     }
 
     .intro-panel,
-    .info-box {
+    .info-box,
+    .standard-page .info-panel > .wp-block-group  {
         width: 100%;
         max-width: none;
     }
@@ -1054,7 +968,8 @@ footer p {
     .info-box,
     .intro-panel,
     .team-panel,
-    .contact-panel {
+    .contact-panel,
+    .standard-page .info-panel > .wp-block-group  {
         padding: 1rem;
     }
 

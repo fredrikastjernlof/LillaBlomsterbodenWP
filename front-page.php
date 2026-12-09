@@ -45,7 +45,8 @@ get_header();
                                 <?php the_post_thumbnail('full'); ?>
                                 <h3><?php the_title(); ?></h3>
                                 <?php the_excerpt(); ?>
-                                <a href="<?php the_permalink(); ?>">Visa detaljer &gt;</a>
+                                <a href="<?php the_permalink(); ?>"
+                                aria-label="Visa detaljer om: <?php echo esc_attr(get_the_title()); ?>">Visa detaljer &gt;</a>
                             </article>
 
                     <?php
@@ -54,7 +55,7 @@ get_header();
                     endif;
                     ?>
 
-                   <a href="<?= esc_url(get_post_type_archive_link('flower')); ?>" class="view-all">
+                    <a href="<?= esc_url(get_post_type_archive_link('flower')); ?>" class="view-all">
                         Visa alla våra blommor &gt;
                     </a>
                 </section>
@@ -78,7 +79,10 @@ get_header();
                             <?php the_post_thumbnail('full'); ?>
                             <h3><?php the_title(); ?></h3>
                             <?php the_excerpt(); ?>
-                            <a href="<?php the_permalink(); ?>">Läs mer</a>
+                            <a href="<?php the_permalink(); ?>"
+                                aria-label="Läs hela nyheten: <?php echo esc_attr(get_the_title()); ?>">
+                                Läs hela nyheten &gt;
+                            </a>
                         </article>
                 <?php
                     endwhile;

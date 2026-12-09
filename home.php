@@ -16,7 +16,10 @@
 
                     <p><?= esc_html(get_the_excerpt()); ?></p>
 
-                    <a href="<?= esc_url(get_permalink()); ?>">Läs hela nyheten ></a>
+                    <a href="<?php the_permalink(); ?>"
+                                aria-label="Läs hela nyheten: <?php echo esc_attr(get_the_title()); ?>">
+                                Läs hela nyheten &gt;
+                            </a>
 
                 </article>
             <?php endwhile; ?>
