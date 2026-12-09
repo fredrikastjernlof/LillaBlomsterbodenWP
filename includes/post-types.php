@@ -2,7 +2,8 @@
 <?php
 
 // Register custom post types for the theme.
-function lillablomsterboden_register_post_types() {
+function lillablomsterboden_register_post_types()
+{
     register_post_type('flower', array(
         'labels' => array(
             'name'          => 'Blommor',
@@ -25,11 +26,32 @@ function lillablomsterboden_register_post_types() {
             'slug' => 'blommor',
         ),
     ));
+
+    // Register staff members.
+    register_post_type('staff', array(
+        'labels' => array(
+            'name'          => 'Personal',
+            'singular_name' => 'Medarbetare',
+            'add_new_item'  => 'Lägg till ny medarbetare',
+            'edit_item'     => 'Redigera medarbetare',
+            'all_items'     => 'Alla medarbetare',
+        ),
+        'public'       => false,
+        'show_ui'      => true,
+        'show_in_rest' => true,
+        'menu_icon'    => 'dashicons-groups',
+        'supports'     => array(
+            'title',
+            'editor',
+            'thumbnail',
+        ),
+    ));
 }
 add_action('init', 'lillablomsterboden_register_post_types');
 
 // Register custom taxonomy for flower categories
-function lillablomsterboden_register_flower_categories() {
+function lillablomsterboden_register_flower_categories()
+{
     register_taxonomy('flower_category', array('flower'), array(
         'labels' => array(
             'name'          => 'Blomkategorier',
@@ -44,8 +66,9 @@ function lillablomsterboden_register_flower_categories() {
 }
 add_action('init', 'lillablomsterboden_register_flower_categories');
 
- // Add a category filter to the flower admin list.
-function lillablomsterboden_filter_flower_categories($post_type) {
+// Add a category filter to the flower admin list.
+function lillablomsterboden_filter_flower_categories($post_type)
+{
     if ($post_type !== 'flower') {
         return;
     }
@@ -67,8 +90,9 @@ function lillablomsterboden_filter_flower_categories($post_type) {
 add_action('restrict_manage_posts', 'lillablomsterboden_filter_flower_categories');
 
 
- // Add a column for featured flowers in the admin list.
-function lillablomsterboden_flower_columns($columns) {
+// Add a column for featured flowers in the admin list.
+function lillablomsterboden_flower_columns($columns)
+{
     $columns['featured_flower'] = get_option('featured_flowers_title', 'Populära val');
 
     return $columns;
@@ -77,7 +101,8 @@ add_filter('manage_flower_posts_columns', 'lillablomsterboden_flower_columns');
 
 
 // Display whether a flower is featured.
-function lillablomsterboden_flower_column_content($column, $post_id) {
+function lillablomsterboden_flower_column_content($column, $post_id)
+{
     if ($column === 'featured_flower') {
         $featured = get_post_meta($post_id, 'featured_flower', true);
 
