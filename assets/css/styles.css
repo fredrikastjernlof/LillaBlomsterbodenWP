@@ -618,6 +618,13 @@ footer p {
     background-color: #f5ac91;
 }
 
+.wpforms-confirmation-container {
+    background-color: var(--peach);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    text-align: center;
+}
+
 /* Eskilda produkter och nyhetsinlägg */
 
 .single-product-page {
