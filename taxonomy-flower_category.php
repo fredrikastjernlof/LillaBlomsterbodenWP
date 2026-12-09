@@ -1,48 +1,46 @@
-<?php
-get_header();
-?>
+<?php get_header(); ?>
 
 <main id="main-content" class="flowers-page">
     <section class="flower-categories">
 
-        <h1><?= esc_html(single_term_title('', false)); ?></h1>
+        <h1><?php echo esc_html( single_term_title( '', false ) ); ?></h1>
 
         <div class="flower-category">
             <div class="featured-flowers">
 
-                <?php if (have_posts()) : ?>
-                    <?php while (have_posts()) : the_post(); ?>
+                <?php if ( have_posts() ) : ?>
+                    <?php while ( have_posts() ) : the_post(); ?>
 
                         <article class="flower-item">
-                            <?php the_post_thumbnail('full'); ?>
+                            <?php the_post_thumbnail( 'full' ); ?>
                             <h3><?php the_title(); ?></h3>
                             <?php the_excerpt(); ?>
-                            <a href="<?php the_permalink(); ?>"
-                                aria-label="Visa detaljer om: <?php echo esc_attr(get_the_title()); ?>">Visa detaljer &gt;</a>
+                            <a href="<?php echo esc_url( get_permalink() ); ?>"
+                                aria-label="Visa detaljer om: <?php echo esc_attr( get_the_title() ); ?>">Visa detaljer &gt;</a>
                         </article>
 
                     <?php endwhile; ?>
 
                     <?php
-                    the_posts_pagination(array(
-                        'mid_size'  => 1,
-                        'prev_text' => '« Föregående',
-                        'next_text' => 'Nästa »',
-                    ));
+                    the_posts_pagination(
+                        array(
+                            'mid_size'  => 1,
+                            'prev_text' => '« Föregående',
+                            'next_text' => 'Nästa »',
+                        )
+                    );
                     ?>
-                    
+
                 <?php endif; ?>
 
             </div>
         </div>
 
-        <a href="<?= esc_url(get_post_type_archive_link('flower')); ?>" class="view-all">
-            &lt; Tillbaka till <?= esc_html(get_option('flower_page_title', 'Våra blommor')); ?>
+        <a href="<?php echo esc_url( get_post_type_archive_link( 'flower' ) ); ?>" class="view-all">
+            &lt; Tillbaka till <?php echo esc_html( get_option( 'flower_page_title', 'Våra blommor' ) ); ?>
         </a>
 
     </section>
 </main>
 
-<?php
-get_footer();
-?>
+<?php get_footer(); ?>

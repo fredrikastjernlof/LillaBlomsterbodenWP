@@ -1,40 +1,41 @@
-<?php
-get_header();
-?>
+<?php get_header(); ?>
 
 <main id="main-content" class="flowers-page">
     <section class="flower-categories">
-        <h1><?= esc_html(get_option('flower_page_title', 'Våra blommor')); ?></h1>
+        <h1><?php echo esc_html( get_option( 'flower_page_title', 'Våra blommor' ) ); ?></h1>
 
         <div class="flower-category">
             <div class="featured-flowers">
-                <h2><?= esc_html(get_option('featured_flowers_title', 'Populära val')); ?></h2>
+                <h2><?php echo esc_html( get_option( 'featured_flowers_title', 'Populära val' ) ); ?></h2>
 
                 <?php
-                $flowers = new WP_Query(array(
-                    'post_type'      => 'flower',
-                    'posts_per_page' => 3,
-                    'meta_query'     => array(
-                        array(
-                            'key'     => 'featured_flower',
-                            'value'   => '1',
-                            'compare' => '=',
+                // Get three featured flowers.
+                $flowers = new WP_Query(
+                    array(
+                        'post_type'      => 'flower',
+                        'posts_per_page' => 3,
+                        'meta_query'     => array(
+                            array(
+                                'key'     => 'featured_flower',
+                                'value'   => '1',
+                                'compare' => '=',
+                            ),
                         ),
-                    ),
-                ));
+                    )
+                );
 
-                if ($flowers->have_posts()) :
-                    while ($flowers->have_posts()) :
+                if ( $flowers->have_posts() ) :
+                    while ( $flowers->have_posts() ) :
                         $flowers->the_post();
-                ?>
+                        ?>
                         <article class="flower-item">
-                            <?php the_post_thumbnail('full'); ?>
+                            <?php the_post_thumbnail( 'full' ); ?>
                             <h3><?php the_title(); ?></h3>
                             <?php the_excerpt(); ?>
-                            <a href="<?php the_permalink(); ?>"
-                                aria-label="Visa detaljer om: <?php echo esc_attr(get_the_title()); ?>">Visa detaljer &gt;</a>
+                            <a href="<?php echo esc_url( get_permalink() ); ?>"
+                                aria-label="Visa detaljer om: <?php echo esc_attr( get_the_title() ); ?>">Visa detaljer &gt;</a>
                         </article>
-                <?php
+                        <?php
                     endwhile;
                     wp_reset_postdata();
                 endif;
@@ -42,58 +43,63 @@ get_header();
             </div>
         </div>
 
-
         <?php
-        $categories = get_terms(array(
-            'taxonomy'   => 'flower_category',
-            'hide_empty'  => true,
-        ));
+        // Get all non-empty flower categories.
+        $categories = get_terms(
+            array(
+                'taxonomy'  => 'flower_category',
+                'hide_empty' => true,
+            )
+        );
 
-        if (!is_wp_error($categories) && !empty($categories)) :
-            foreach ($categories as $category) :
-        ?>
+        if ( ! is_wp_error( $categories ) && ! empty( $categories ) ) :
+            foreach ( $categories as $category ) :
+                ?>
                 <div class="flower-category">
                     <div class="featured-flowers">
-                        <h2><?= esc_html($category->name); ?></h2>
+                        <h2><?php echo esc_html( $category->name ); ?></h2>
 
                         <?php
-                        $category_flowers = new WP_Query(array(
-                            'post_type'      => 'flower',
-                            'posts_per_page' => 3,
-                            'tax_query'      => array(
-                                array(
-                                    'taxonomy' => 'flower_category',
-                                    'field'    => 'term_id',
-                                    'terms'    => $category->term_id,
+                        // Get three flowers from the current category.
+                        $category_flowers = new WP_Query(
+                            array(
+                                'post_type'      => 'flower',
+                                'posts_per_page' => 3,
+                                'tax_query'      => array(
+                                    array(
+                                        'taxonomy' => 'flower_category',
+                                        'field'    => 'term_id',
+                                        'terms'    => $category->term_id,
+                                    ),
                                 ),
-                            ),
-                        ));
+                            )
+                        );
 
-                        if ($category_flowers->have_posts()) :
-                            while ($category_flowers->have_posts()) :
+                        if ( $category_flowers->have_posts() ) :
+                            while ( $category_flowers->have_posts() ) :
                                 $category_flowers->the_post();
-                        ?>
+                                ?>
                                 <article class="flower-item">
-                                    <?php the_post_thumbnail('full'); ?>
+                                    <?php the_post_thumbnail( 'full' ); ?>
                                     <h3><?php the_title(); ?></h3>
                                     <?php the_excerpt(); ?>
-                                    <a href="<?php the_permalink(); ?>"
-                                        aria-label="Visa detaljer om: <?php echo esc_attr(get_the_title()); ?>">
+                                    <a href="<?php echo esc_url( get_permalink() ); ?>"
+                                        aria-label="Visa detaljer om: <?php echo esc_attr( get_the_title() ); ?>">
                                         Visa detaljer &gt;
                                     </a>
                                 </article>
-                        <?php
+                                <?php
                             endwhile;
                             wp_reset_postdata();
                         endif;
                         ?>
 
-                        <a href="<?= esc_url(get_term_link($category)); ?>" class="view-all">
-                            Visa alla produkter i <?= esc_html($category->name); ?> &gt;
+                        <a href="<?php echo esc_url( get_term_link( $category ) ); ?>" class="view-all">
+                            Visa alla produkter i <?php echo esc_html( $category->name ); ?> &gt;
                         </a>
                     </div>
                 </div>
-        <?php
+                <?php
             endforeach;
         endif;
         ?>
@@ -101,6 +107,4 @@ get_header();
     </section>
 </main>
 
-<?php
-get_footer();
-?>
+<?php get_footer(); ?>

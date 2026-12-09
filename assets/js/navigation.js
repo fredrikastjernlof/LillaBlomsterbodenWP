@@ -1,6 +1,6 @@
-"use strict"
+"use strict";
 
-// Handle back link functionality 
+// Handle back link navigation.
 document.addEventListener('DOMContentLoaded', () => {
     const backLink = document.querySelector('.back-link');
 
