@@ -447,6 +447,17 @@ footer p {
     font-size: 0.75rem;
 }
 
+.footer-widgets {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.footer-widgets .wp-block-social-links {
+    justify-content: center;
+    gap: 1rem;
+}
+
 /* Sidan Våra blommor */
 
 .flowers-page,
@@ -469,6 +480,7 @@ footer p {
 .ai-page h1,
 .privacy-page h1,
 .accessibility-page h1,
+.standard-page h1,
 .flower-categories h1,
 .news-list>h1,
 .news-list>h2 {
@@ -840,6 +852,14 @@ footer p {
 .flower-categories a.page-numbers:hover,
 .flower-categories a.page-numbers:focus-visible {
     text-decoration: underline;
+}
+
+.standard-page .wp-block-image img {
+    max-width: 100%;
+    max-height: 450px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }
 
 /* ======== Mobillayout ======== */

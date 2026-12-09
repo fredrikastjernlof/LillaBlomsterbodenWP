@@ -16,7 +16,7 @@
 
                     <p><?= esc_html(get_the_excerpt()); ?></p>
 
-                    <a href="<?= esc_url(get_permalink()); ?>">Läs mer</a>
+                    <a href="<?= esc_url(get_permalink()); ?>">Läs hela nyheten ></a>
 
                 </article>
             <?php endwhile; ?>

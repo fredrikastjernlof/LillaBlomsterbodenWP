@@ -74,3 +74,19 @@ add_action('pre_get_posts', 'lillablomsterboden_flower_posts_per_page');
 // Register custom post types and settings.
 require_once get_theme_file_path('includes/post-types.php');
 require_once get_theme_file_path('includes/flower-settings.php');
+
+ 
+// Register widget area in the footer.
+function lillablomsterboden_widgets_init()
+{
+    register_sidebar(array(
+        'name'          => 'Sidfot',
+        'id'            => 'footer-widgets',
+        'description'   => 'Widgetar som visas i sidfoten.',
+        'before_widget' => '<div class="footer-widget">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<h2 class="widget-title">',
+        'after_title'   => '</h2>',
+    ));
+}
+add_action('widgets_init', 'lillablomsterboden_widgets_init');
