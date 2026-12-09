@@ -525,6 +525,7 @@ footer p {
 .team-member img {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 3 / 4;
     object-fit: cover;
     border-radius: 0.75rem;
@@ -596,6 +597,103 @@ footer p {
 .accessibility-form button:focus-visible {
     background-color: #f5ac91;
 }
+
+/* WPForms - skicka-knapp */
+
+.contact-form .wpforms-container-full button[type="submit"] {
+    background-color: var(--peach) !important;
+    color: var(--text) !important;
+    border: 0;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.contact-form .wpforms-container-full button[type="submit"]:hover,
+.contact-form .wpforms-container-full button[type="submit"]:focus-visible {
+    background-color: #f5ac91 !important;
+}
+
+
+
+
+/* WPForms - formulärfält */
+
+.contact-form .wpforms-container-full .wpforms-field {
+    padding: 0 0 1rem;
+}
+
+.contact-form .wpforms-container-full input.wpforms-field-large,
+.contact-form .wpforms-container-full input.wpforms-field-medium,
+.contact-form .wpforms-container-full textarea.wpforms-field-large,
+.contact-form .wpforms-container-full textarea.wpforms-field-medium {
+    width: 100%;
+    max-width: 100%;
+}
+
+.contact-form .wpforms-container-full input[type="text"],
+.contact-form .wpforms-container-full input[type="email"],
+.contact-form .wpforms-container-full textarea {
+    padding: 0.75rem;
+    border: 0.09rem solid var(--text);
+    border-radius: 0.5rem;
+    background-color: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+.contact-form .wpforms-container-full {
+    width: 100%;
+    max-width: none;
+}
+
+
+/* WPForms - tillgänglighetsformulär */
+
+.accessibility-page .wpforms-container-full {
+    width: 100%;
+    max-width: none;
+}
+
+.accessibility-page .wpforms-container-full .wpforms-field {
+    padding: 0 0 1rem;
+}
+
+.accessibility-page .wpforms-container-full input.wpforms-field-large,
+.accessibility-page .wpforms-container-full input.wpforms-field-medium,
+.accessibility-page .wpforms-container-full textarea.wpforms-field-large,
+.accessibility-page .wpforms-container-full textarea.wpforms-field-medium {
+    width: 100%;
+    max-width: 100%;
+}
+
+.accessibility-page .wpforms-container-full input[type="text"],
+.accessibility-page .wpforms-container-full input[type="email"],
+.accessibility-page .wpforms-container-full textarea {
+    padding: 0.75rem;
+    border: 0.09rem solid var(--text);
+    border-radius: 0.5rem;
+    background-color: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+.accessibility-page .wpforms-container-full button[type="submit"] {
+    background-color: var(--peach) !important;
+    color: var(--text) !important;
+    border: 0;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.accessibility-page .wpforms-container-full button[type="submit"]:hover,
+.accessibility-page .wpforms-container-full button[type="submit"]:focus-visible {
+    background-color: #f5ac91 !important;
+}
+
 
 /* Eskilda produkter och nyhetsinlägg */
 

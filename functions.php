@@ -30,7 +30,7 @@ function lillablomsterboden_enqueue_styles()
     // Load Google Fonts.
     wp_enqueue_style(
         'lillablomsterboden-fonts',
-        'https://fonts.googleapis.com/css2?family=Ingrid+Darling&family=Inria+Serif&display=swap',
+        'https://fonts.googleapis.com/css2?family=Ingrid+Darling&family=Inria+Serif:wght@400;700&display=swap',
         array(),
         null
     );
