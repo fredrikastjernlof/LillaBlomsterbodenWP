@@ -2,7 +2,7 @@
 <?php get_header(); ?>
 
 <main id="main-content" class="info-page">
-    <section class="info-panel">
+    <div class="info-panel">
         <?php while ( have_posts() ) : the_post(); ?>
             <article class="product-detail">
                 <?php if ( has_post_thumbnail() ) : ?>
@@ -56,7 +56,7 @@
                 </div>
             </article>
         <?php endwhile; ?>
-    </section>
+    </div>
 </main>
 
 <?php get_footer(); ?>

@@ -13,7 +13,7 @@
 
                         <article class="flower-item">
                             <?php the_post_thumbnail( 'full' ); ?>
-                            <h3><?php the_title(); ?></h3>
+                            <h2><?php the_title(); ?></h2>
                             <?php the_excerpt(); ?>
                             <a href="<?php echo esc_url( get_permalink() ); ?>"
                                 aria-label="Visa detaljer om: <?php echo esc_attr( get_the_title() ); ?>">Visa detaljer &gt;</a>
